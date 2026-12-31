@@ -11,18 +11,19 @@ import T1Device from './t1_device'
 // ThinQ1 with QCA4002 module (FwVer QC_Modem_1.2.80). 25-byte status frames.
 //
 // Byte layout verified from live captures on a real unit (WTG143x series, AU):
-//   0      status (0 = Off, 1 = Standby/On, same enum table as WTDN3/WTWN3)
+//   0      status (0 = Off, 1 = Standby/On, 2 = Paused, 3 = Start/Detecting)
 //   1..2   remaining time (hours, minutes)
 //   3..4   initial time (hours, minutes)
 //   5      native program/course code
 //   6      error code
 //   7      wash level/setting (numeric)
-//   8      spin speed (0..4)
+//   8      spin speed (0..5)
 //   9      temperature (0..3)
 //   10     rinse count/setting (numeric)
 //   12..13 delay/reserve time (hours, minutes)
 //   14     option1 bitflags (0x01 = child lock, 0x04 = vapour, 0x08 = soak)
 //   15     option2 bitflags (0x02 = remote start, 0x40 = door lock inverted: 0 = locked)
+//   19     previous status (preState)
 //   20     active smart/downloaded course (0x66 = Minimize Detergent Residue)
 //   21     water level (numeric, 0..9 observed)
 
@@ -30,8 +31,7 @@ export const STATUS = Enum.of({
     Off: 0,
     Standby: 1,
     Paused: [2, 19],
-    Delayed: 3,
-    Detecting: 4,
+    Detecting: [3, 4],
     'Pre-wash': 5,
     Washing: 6,
     Rinsing: 7,
