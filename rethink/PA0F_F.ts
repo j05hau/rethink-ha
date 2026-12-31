@@ -47,17 +47,17 @@ export const STATUS = Enum.of({
 })
 
 export const COURSES = Enum.of({
-    Cotton: 0x01,
-    'Program 2': 0x02,
+    'Cotton Wash': 0x01,
+    'Quiet Wash': 0x02,
     'Quick Wash': 0x03,
-    'Program 4': 0x04,
-    'Program 5': 0x05,
-    'Program 6': 0x06,
-    'Program 8': 0x08,
-    'Program 9': 0x09,
-    'Program 11': 0x0b,
-    'Program 12': 0x0c,
-    Downloaded: 0x0d,
+    Towels: 0x04,
+    'Extra Rinse': 0x05,
+    Duvet: 0x06,
+    'Stain Care': 0x08,
+    'Allergy Care': 0x09,
+    'Eco Cotton': 0x0b,
+    Delicates: 0x0c,
+    'Download Cycle': 0x0d,
 })
 
 export const TEMPERATURES = Enum.of({
@@ -70,10 +70,13 @@ export const TEMPERATURES = Enum.of({
 export const SPINS = Enum.of({
     'No spin': 0,
     Low: 1,
-    Medium: 2,
+    Mid: 2,
     High: 3,
-    'Extra High': 4,
+    Ultra: 4,
+    'Air Dry': 5,
 })
+
+const WASH_MINUTES = [0, 3, 6, 10, 12, 14, 17, 19, 21, 23, 25]
 
 // Option1 (byte 14) bit flags
 const OPT1_CHILD_LOCK = 0x01
@@ -172,6 +175,8 @@ export default class Device extends T1Device {
                         platform: 'sensor',
                         unique_id: '$deviceid-wash',
                         state_topic: '$this/wash',
+                        device_class: 'duration',
+                        unit_of_measurement: 'min',
                         name: 'Wash',
                         icon: 'mdi:waves',
                     },
@@ -283,7 +288,7 @@ export default class Device extends T1Device {
             this.publishProperty('course', resolvedCourse)
             this.publishProperty('temp', TEMPERATURES.map(temp))
             this.publishProperty('spin', SPINS.map(spin))
-            this.publishProperty('wash', wash)
+            this.publishProperty('wash', WASH_MINUTES[wash] ?? wash)
             this.publishProperty('rinse', rinse)
             this.publishProperty('water_level', water_level)
             this.publishProperty('vapour', option1 & OPT1_VAPOUR ? 'ON' : 'OFF')

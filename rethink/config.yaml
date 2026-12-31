@@ -1,6 +1,6 @@
 # Add-on identity
 name: Rethink (PA0F_F)
-version: '0.1.7-pa0f.1'
+version: '0.1.7-pa0f.2'
 slug: rethink_pa0f
 description: Cloud-free support for LG ThinQ appliances (with PA0F_F ThinQ1 washer driver).
 url: https://github.com/j05hau/rethink-ha
